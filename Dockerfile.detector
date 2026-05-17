@@ -1,0 +1,15 @@
+# Python 检测引擎
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# 安装依赖
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# 复制源码
+COPY cmd/detector/ ./cmd/detector/
+
+EXPOSE 8080
+
+CMD ["python", "-m", "uvicorn", "cmd.detector.main:app", "--host", "0.0.0.0", "--port", "8080"]

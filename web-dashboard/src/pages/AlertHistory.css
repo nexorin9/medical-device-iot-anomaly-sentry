@@ -1,0 +1,283 @@
+.alert-history {
+  padding: 1.5rem;
+  color: #fff;
+}
+
+.alert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #333;
+}
+
+.alert-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #00d4ff;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.alert-count {
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+.export-btn {
+  background: #00d4ff;
+  color: #0f1419;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.export-btn:hover:not(:disabled) {
+  background: #00b8d9;
+}
+
+.export-btn:disabled {
+  background: #555;
+  cursor: not-allowed;
+}
+
+/* Filters */
+.filters-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: #1a1f2e;
+  border-radius: 8px;
+  border: 1px solid #333;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.filter-group label {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.filter-group input,
+.filter-group select {
+  background: #0f1419;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  min-width: 140px;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+  outline: none;
+  border-color: #00d4ff;
+}
+
+.filter-group input[type="date"] {
+  min-width: 130px;
+}
+
+.clear-btn {
+  background: transparent;
+  border: 1px solid #555;
+  color: #aaa;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  align-self: flex-end;
+  transition: all 0.2s;
+}
+
+.clear-btn:hover {
+  border-color: #00d4ff;
+  color: #00d4ff;
+}
+
+/* Table */
+.alert-table-container {
+  overflow-x: auto;
+  background: #1a1f2e;
+  border-radius: 8px;
+  border: 1px solid #333;
+}
+
+.alert-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.alert-table th {
+  background: #0f1419;
+  padding: 0.75rem 0.5rem;
+  text-align: left;
+  color: #00d4ff;
+  font-weight: 500;
+  border-bottom: 1px solid #333;
+  white-space: nowrap;
+}
+
+.alert-table td {
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid #2a2f3a;
+  vertical-align: middle;
+}
+
+.alert-table tbody tr:hover {
+  background: rgba(0, 212, 255, 0.05);
+}
+
+.alert-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.time-cell {
+  white-space: nowrap;
+  color: #888;
+  font-size: 0.8rem;
+}
+
+.mac-cell {
+  font-family: monospace;
+  color: #aaa;
+}
+
+.type-cell {
+  color: #fff;
+}
+
+.severity-cell {
+  text-align: center;
+}
+
+.severity-badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.score-cell {
+  text-align: center;
+  font-weight: 600;
+}
+
+.score-value {
+  font-family: monospace;
+}
+
+.desc-cell {
+  max-width: 250px;
+  color: #ccc;
+}
+
+.recommendation-cell {
+  max-width: 180px;
+  color: #888;
+  font-size: 0.8rem;
+}
+
+.no-data {
+  text-align: center;
+  color: #666;
+  padding: 2rem !important;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1rem;
+}
+
+.page-btn {
+  background: #1a1f2e;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 0.4rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.page-btn:hover:not(:disabled) {
+  border-color: #00d4ff;
+  color: #00d4ff;
+}
+
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.page-info {
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+.page-size-info {
+  color: #666;
+  font-size: 0.8rem;
+}
+
+/* Loading & Error states */
+.alert-history-loading,
+.alert-history-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 1rem;
+}
+
+.alert-history-error {
+  color: #ff4757;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .filters-section {
+    flex-direction: column;
+  }
+
+  .filter-group {
+    width: 100%;
+  }
+
+  .filter-group input,
+  .filter-group select {
+    width: 100%;
+  }
+
+  .alert-table {
+    font-size: 0.75rem;
+  }
+
+  .alert-table th,
+  .alert-table td {
+    padding: 0.5rem 0.3rem;
+  }
+}

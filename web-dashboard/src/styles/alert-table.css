@@ -1,0 +1,350 @@
+/* 告警表格样式 - 医疗设备IoT态势大屏 */
+
+/* 告警表格容器 */
+.alert-table-container {
+  overflow-x: auto;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+}
+
+/* 告警表格基础样式 */
+.alert-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+/* 表头样式 */
+.alert-table th {
+  background: var(--bg-primary);
+  padding: 0.75rem 0.5rem;
+  text-align: left;
+  color: var(--color-primary);
+  font-weight: 500;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+  font-family: var(--font-ui);
+  letter-spacing: 0.02em;
+}
+
+.alert-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.alert-table th.sortable:hover {
+  background: var(--bg-tertiary);
+}
+
+/* 表格行样式 */
+.alert-table td {
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--border-secondary);
+  vertical-align: middle;
+}
+
+.alert-table tbody tr {
+  transition: background var(--transition-fast);
+}
+
+.alert-table tbody tr:hover {
+  background: var(--color-primary-muted);
+}
+
+.alert-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* 行高亮 - 高严重程度告警 */
+.alert-table tbody tr.high-severity {
+  background: rgba(255, 71, 87, 0.05);
+}
+
+.alert-table tbody tr.high-severity:hover {
+  background: rgba(255, 71, 87, 0.1);
+}
+
+/* 时间列 - 等宽字体 */
+.time-cell {
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-family: var(--font-data);
+}
+
+/* MAC地址列 */
+.mac-cell {
+  font-family: var(--font-data);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  word-break: break-all;
+}
+
+/* 告警类型列 */
+.type-cell {
+  color: var(--text-primary);
+}
+
+/* 严重程度列 - 居中 */
+.severity-cell {
+  text-align: center;
+}
+
+/* 评分列 - 居中、等宽 */
+.score-cell {
+  text-align: center;
+  font-weight: 600;
+}
+
+.score-value {
+  font-family: var(--font-data);
+  color: var(--text-primary);
+}
+
+/* 描述列 - 最大宽度截断 */
+.desc-cell {
+  max-width: 250px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 建议列 */
+.recommendation-cell {
+  max-width: 180px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 操作列 */
+.action-cell {
+  text-align: center;
+}
+
+.action-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.action-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* 无数据状态行 */
+.no-data {
+  text-align: center;
+  color: var(--text-disabled);
+  padding: 2rem !important;
+}
+
+/* 表格分页器样式 */
+.table-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.page-btn {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: 0.85rem;
+}
+
+.page-btn:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.page-btn.active {
+  background: var(--color-primary);
+  color: var(--bg-primary);
+  border-color: var(--color-primary);
+}
+
+.page-info {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin: 0 0.5rem;
+  font-family: var(--font-data);
+}
+
+.page-size-info {
+  color: var(--text-disabled);
+  font-size: 0.8rem;
+}
+
+/* 表格筛选器样式 */
+.table-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.filter-input,
+.filter-select {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  min-width: 120px;
+  transition: border-color var(--transition-fast);
+}
+
+.filter-input:focus,
+.filter-select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.filter-input::placeholder {
+  color: var(--text-disabled);
+}
+
+.filter-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+  display: block;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 表格工具栏 - 导出等操作 */
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toolbar-btn {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.toolbar-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.toolbar-btn.primary {
+  background: var(--color-primary);
+  color: var(--bg-primary);
+  border-color: var(--color-primary);
+}
+
+.toolbar-btn.primary:hover {
+  background: var(--color-primary-hover);
+}
+
+/* 批量操作工具栏 */
+.batch-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: var(--color-primary-muted);
+  border-radius: var(--radius-md);
+  margin-bottom: 0.75rem;
+}
+
+.batch-count {
+  color: var(--color-primary);
+  font-weight: 500;
+  margin-right: 0.5rem;
+}
+
+/* 行选择复选框样式 */
+.row-checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--color-primary);
+}
+
+/* 告警状态标记 - 已处理/未处理 */
+.status-tag {
+  display: inline-block;
+  padding: 0.15rem 0.4rem;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.status-tag.resolved {
+  background: rgba(123, 237, 159, 0.2);
+  color: var(--color-success);
+}
+
+.status-tag.unresolved {
+  background: var(--color-alert-muted);
+  color: var(--color-alert);
+}
+
+.status-tag.processing {
+  background: rgba(255, 165, 2, 0.2);
+  color: var(--color-warning);
+}

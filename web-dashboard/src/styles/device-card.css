@@ -1,0 +1,176 @@
+/* 设备卡片样式 - 医疗设备IoT态势大屏 */
+
+/* 设备卡片网格布局 */
+.devices-grid {
+  flex: 1;
+}
+
+.devices-grid h3 {
+  margin: 0 0 1rem 0;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.device-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+/* 设备卡片基础样式 */
+.device-card {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.device-card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.device-card.offline {
+  opacity: 0.6;
+}
+
+.device-card.high-risk {
+  border-color: var(--color-alert);
+  box-shadow: 0 0 10px rgba(255, 71, 87, 0.15);
+}
+
+/* 设备卡片头部 - 类型标签和状态 */
+.device-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.device-type {
+  background: var(--bg-tertiary);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  color: var(--color-primary);
+}
+
+.status-badge {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 10px;
+}
+
+.status-badge.online,
+.status-badge.在线 {
+  background: rgba(0, 212, 255, 0.2);
+  color: var(--color-primary);
+}
+
+.status-badge.offline,
+.status-badge.离线 {
+  background: var(--color-alert-muted);
+  color: var(--color-alert);
+}
+
+/* MAC地址 - 等宽显示 */
+.device-mac {
+  font-family: var(--font-data);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+  word-break: break-all;
+}
+
+/* 设备信息行 - IP和厂商 */
+.device-info {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.device-ip,
+.device-vendor {
+  background: var(--bg-tertiary);
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  font-size: 0.75rem;
+}
+
+/* 风险评分区域 */
+.device-risk {
+  margin-bottom: 0.5rem;
+}
+
+.risk-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.risk-value {
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  float: right;
+  font-family: var(--font-data);
+}
+
+/* 告警计数 */
+.device-alerts {
+  font-size: 0.8rem;
+  color: var(--color-danger);
+}
+
+/* 高风险设备标签 */
+.high-risk-tag {
+  background: var(--color-alert);
+  color: white;
+  font-size: 0.65rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  margin-left: 0.5rem;
+  font-weight: 600;
+}
+
+/* 设备卡片加载骨架屏 */
+.device-card-skeleton {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+}
+
+.skeleton-line {
+  height: 12px;
+  background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--bg-secondary) 50%, var(--bg-tertiary) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 3px;
+  margin-bottom: 0.5rem;
+}
+
+.skeleton-line.short {
+  width: 40%;
+}
+
+.skeleton-line.medium {
+  width: 60%;
+}
+
+.skeleton-line.long {
+  width: 80%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

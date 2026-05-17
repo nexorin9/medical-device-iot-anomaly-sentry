@@ -1,0 +1,19 @@
+【设备安全告警工单】
+
+设备标识: {device_mac}
+告警类型: {alert_type}
+严重程度: {severity}
+风险评分: {score:.2%}
+发生时间: {timestamp}
+
+--- 风险描述 ---
+{description}
+
+--- 异常特征摘要 ---
+{feature_summary}
+
+--- 建议排查步骤 ---
+{recommendation}
+
+--- 影响范围 ---
+{impact_scope}

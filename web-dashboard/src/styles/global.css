@@ -1,0 +1,319 @@
+/* 全局样式 - 医疗设备IoT态势大屏深色监控主题 */
+
+/* CSS变量 - 主题色彩系统 */
+:root {
+  /* 背景色 */
+  --bg-primary: #0f1419;
+  --bg-secondary: #1a1f2e;
+  --bg-tertiary: #2d3748;
+
+  /* 主色调 */
+  --color-primary: #00d4ff;
+  --color-primary-hover: #00b8d9;
+  --color-primary-muted: rgba(0, 212, 255, 0.15);
+
+  /* 告警色 */
+  --color-alert: #ff4757;
+  --color-alert-muted: rgba(255, 71, 87, 0.2);
+
+  /* 状态色 */
+  --color-success: #7bed9f;
+  --color-warning: #ffa502;
+  --color-danger: #ff6b81;
+
+  /* 文本色 */
+  --text-primary: #ffffff;
+  --text-secondary: #aaa;
+  --text-muted: #888;
+  --text-disabled: #555;
+
+  /* 边框色 */
+  --border-color: #333;
+  --border-secondary: #2a2f3a;
+
+  /* 字体 - 监控大屏专用等宽字体 */
+  --font-mono: 'Monaco', 'Menlo', 'Consolas', 'SF Mono', monospace;
+  --font-data: 'JetBrains Mono', 'Fira Code', var(--font-mono);
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  /* 间距 */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+
+  /* 圆角 */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* 过渡 */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+}
+
+/* 全局重置 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 基础HTML样式 */
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Body样式 - 深色监控风格 */
+body {
+  font-family: var(--font-ui);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* 数据展示专用字体类 - 用于大屏数据、数值展示 */
+.font-data,
+.data-value,
+.mono-value {
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* 大屏标题字体 */
+.dashboard-title {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* 大屏数据卡片标题 */
+.card-title {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+/* 通用卡片样式 */
+.card {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  border: 1px solid var(--border-color);
+}
+
+.card:hover {
+  border-color: var(--color-primary);
+}
+
+/* 滚动条样式 - 适配深色主题 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-disabled);
+}
+
+/* 加载动画 - 监控风格 */
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 状态指示灯 */
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-indicator.online {
+  background: var(--color-primary);
+  box-shadow: 0 0 6px var(--color-primary);
+}
+
+.status-indicator.offline {
+  background: var(--text-disabled);
+}
+
+.status-indicator.alert {
+  background: var(--color-alert);
+  box-shadow: 0 0 6px var(--color-alert);
+}
+
+/* 风险评分条 */
+.risk-bar {
+  height: 6px;
+  background: var(--bg-tertiary);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.risk-bar .risk-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width var(--transition-normal);
+}
+
+/* 严重程度标记 */
+.severity-badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.severity-badge.low {
+  background: rgba(0, 212, 255, 0.2);
+  color: var(--color-primary);
+}
+
+.severity-badge.medium {
+  background: rgba(255, 165, 2, 0.2);
+  color: var(--color-warning);
+}
+
+.severity-badge.high {
+  background: rgba(255, 107, 129, 0.2);
+  color: var(--color-danger);
+}
+
+.severity-badge.critical {
+  background: var(--color-alert-muted);
+  color: var(--color-alert);
+}
+
+/* 工具提示 */
+.tooltip {
+  position: relative;
+}
+
+.tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+}
+
+.tooltip:hover::after {
+  opacity: 1;
+}
+
+/* 响应式 - 桌面端优先（监控大屏场景） */
+@media (min-width: 1024px) {
+  .desktop-only {
+    display: block;
+  }
+
+  .mobile-only {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .desktop-only {
+    display: none;
+  }
+
+  .mobile-only {
+    display: block;
+  }
+}
+
+/* 无数据状态 */
+.no-data {
+  text-align: center;
+  color: var(--text-disabled);
+  padding: var(--spacing-xl) !important;
+}
+
+.no-data-icon {
+  font-size: 2rem;
+  margin-bottom: var(--spacing-sm);
+  opacity: 0.5;
+}
+
+.no-data-text {
+  font-size: 0.9rem;
+}
+
+/* 错误状态 */
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  gap: var(--spacing-sm);
+  color: var(--color-alert);
+}
+
+.error-icon {
+  font-size: 1.5rem;
+}
+
+.error-message {
+  font-size: 0.9rem;
+}
+
+/* 成功状态 */
+.success-state {
+  color: var(--color-success);
+}
+
+/* 告警高亮动画 - 大屏专用闪烁效果 */
+@keyframes pulse-alert {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.alert-highlight {
+  animation: pulse-alert 2s ease-in-out infinite;
+}
